@@ -258,6 +258,7 @@ object OneiosGpuSupport {
         if (vulkanTooOld(f.vulkanVersion) == true) {
             val (major, minor) = vulkanOf(f.vulkanVersion)!!
             if (major == 1 && minor == 1 && usesS22Turnip(f)) return Result.Unknown
+            if (major == 1 && minor == 1 && f.device.trim().equals("xun", ignoreCase = true)) return Result.Unknown
             val name = f.gpuRenderer.trim().ifEmpty { f.egl.trim() }.ifEmpty { "GPU" }
             val gpu = listOf(name, f.soc.trim()).filter { it.isNotEmpty() }.joinToString(", ")
             return Result.Unsupported(gpu, Kind.OLD_VULKAN, "$major.$minor")
